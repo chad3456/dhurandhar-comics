@@ -1,0 +1,17 @@
+{
+  "name": "phulera",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer village democracy strategy game set in Phulera",
+  "main": "server/dev-server.js",
+  "private": true,
+  "scripts": {
+    "dev": "node server/dev-server.js",
+    "start": "node server/dev-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

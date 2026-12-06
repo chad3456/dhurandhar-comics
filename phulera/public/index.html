@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' ws: wss: https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phulera</title>
+  <meta name="description" content="A real-time multiplayer village democracy game set in Phulera.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="world"></canvas>
+  <div id="labels"></div>
+
+  <!-- top bar -->
+  <header id="topbar">
+    <div class="brand"><span class="logo">🌾</span> PHULERA <small>gram panchayat</small></div>
+    <div class="stats">
+      <span class="pill" id="online-pill" title="Citizens online now"><i class="dot"></i><b id="online-count">0</b> online</span>
+      <span class="pill" id="approval-pill" title="Incumbent approval">👍 <b id="approval">50</b>%</span>
+      <span class="pill" id="fund-pill" title="Village fund">💰 ₹<b id="fund">0</b>k</span>
+      <span class="pill hidden" id="influence-pill" title="Your influence (regenerates)">⚡ <b id="influence">0</b></span>
+      <span class="pill hidden" id="election-pill"></span>
+      <span class="pill" id="clock" title="Village time">☀️ 06:00</span>
+    </div>
+  </header>
+
+  <!-- left panel with tabs -->
+  <aside id="panel" class="hidden">
+    <nav id="tabs">
+      <button data-tab="me" class="active" title="My Citizen">🧑</button>
+      <button data-tab="parties" title="Parties & Manifestos">🚩</button>
+      <button data-tab="issues" title="Village Issues">📣</button>
+      <button data-tab="campaigns" title="Campaigns & Outreach">🚪</button>
+      <button data-tab="protests" title="Protests">✊</button>
+      <button data-tab="elections" title="Elections">🗳️</button>
+      <button data-tab="institutions" title="Institutions">🏛️</button>
+    </nav>
+    <div id="panel-body"></div>
+  </aside>
+
+  <!-- activity feed -->
+  <aside id="feed">
+    <h3>LIVE · GAON KI KHABAR</h3>
+    <ol id="feed-list"></ol>
+  </aside>
+
+  <div id="hint">Drag to orbit · Right-drag / Shift-drag to pan · Wheel to zoom · Click ground to walk · Click a building to open it</div>
+  <div id="toast"></div>
+
+  <!-- join overlay -->
+  <div id="join" class="overlay">
+    <form id="join-form" class="card" autocomplete="off" novalidate>
+      <h1>PHULERA</h1>
+      <p class="tag">Ek gaon. Har vote. Asli log.</p>
+      <p>Become a citizen of Phulera. Form parties, raise issues, protest, contest for Pradhan — every move you see is made by a real person, live.</p>
+      <label>Your name
+        <input id="join-name" name="name" maxlength="24" required placeholder="e.g. Abhishek">
+      </label>
+      <label>Your ward
+        <select id="join-ward" name="ward">
+          <option value="1">Ward 1 — Panchayat side</option>
+          <option value="2">Ward 2 — Mandir gali</option>
+          <option value="3">Ward 3 — Paani tanki</option>
+          <option value="4">Ward 4 — School road</option>
+          <option value="5">Ward 5 — Khet kinare</option>
+          <option value="6">Ward 6 — Bargad chowk</option>
+        </select>
+      </label>
+      <!-- honeypot: humans never see or fill this -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input id="join-website" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div id="pow">
+        <div class="pow-label" id="pow-label">Verifying you're human…</div>
+        <div class="bar"><i id="pow-bar"></i></div>
+      </div>
+      <button type="submit" id="join-btn">ENTER PHULERA</button>
+      <div class="err" id="join-err"></div>
+      <p class="small">No account, no email. Your identity lives in this browser. Joining requires a small proof-of-work so bots can't flood the village.</p>
+      <button type="button" class="link" id="spectate">Just look around →</button>
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
